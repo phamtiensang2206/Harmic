@@ -18,7 +18,9 @@ namespace Harmic.Controllers
         public IActionResult Index()
         {
             ViewBag.productCategories = _context.TbProductCategories.ToList();
-            ViewBag.productNew = _context.TbProducts.Where(m => m.IsNew).ToList();
+            ViewBag.productNew = _context.TbProducts.Where(m => m.IsNew && m.IsActive).ToList();
+            ViewBag.productAll = _context.TbProducts.Where(m => m.IsActive)
+                .OrderByDescending(m => m.ProductId).ToList();
             return View();
         }
 

@@ -16,7 +16,7 @@
                         <li class="date"><i class="fa fa-calendar-o me-2"></i>@item.CreatedDate.Value.ToString("MM/dd/yyyy")</li>
                         <li>
                             <span class="comments me-3">
-                                <a href="javascript:void(0)">2 Comments</a>
+                                <a href="@sUrl">@(item.TbBlogComments.Count(c => c.IsActive)) Comments</a>
                             </span>
                             <span class="link-share">
                                 <a href="javascript:void(0)">Share</a>

@@ -10,6 +10,7 @@ using Harmic.Models;
 namespace Harmic.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Harmic.Utilities.CheckLogin]
     public class MenusController : Controller
     {
         private readonly HarmicContext _context;

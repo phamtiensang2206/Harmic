@@ -38,7 +38,7 @@ namespace Harmic.Controllers
                 return NotFound();
             }
 
-            ViewBag.blogComment = _context.TbBlogComments.Where(i => i.BlogId == id).ToList();
+            ViewBag.blogComment = _context.TbBlogComments.Where(i => i.BlogId == id && i.IsActive).ToList();
 
             return View(blog);
         }

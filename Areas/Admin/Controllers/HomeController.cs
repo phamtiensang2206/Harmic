@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Harmic.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [CheckLogin]
     public class HomeController : Controller
     {
         public IActionResult Index()

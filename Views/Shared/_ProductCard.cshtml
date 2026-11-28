@@ -1,0 +1,42 @@
+@model TbProduct
+@{
+    string sUrl = $"/product/{Model.Alias}-{Model.ProductId}.html";
+}
+<div class="col-xl-3 col-lg-4 col-sm-6">
+    <div class="product-item">
+        <div class="product-img img-zoom-effect">
+            <a href="@sUrl">
+                <img class="img-full" src="@Model.Image" alt="Product Images">
+            </a>
+            <div class="product-add-action">
+                <ul>
+                    <li><a href="javascript:void(0)"><i class="pe-7s-cart"></i></a></li>
+                    <li><a href="javascript:void(0)"><i class="pe-7s-shuffle"></i></a></li>
+                    <li><a href="javascript:void(0)"><i class="pe-7s-like"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="product-content">
+            <a class="product-name" href="@sUrl">@Model.Title</a>
+            <div class="price-box pb-1">
+                @if ((Model.PriceSale ?? 0) == 0)
+                {
+                    <span class="new-price text-danger">$@Model.Price</span>
+                }
+                else
+                {
+                    <span class="new-price text-danger">$@Model.PriceSale</span>
+                    <span class="old-price text-primary">$@Model.Price</span>
+                }
+            </div>
+            <div class="rating-box">
+                <ul>
+                    @for (int i = 0; i < (Model.Star ?? 0); i++)
+                    {
+                        <li><i class="pe-7s-star"></i></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

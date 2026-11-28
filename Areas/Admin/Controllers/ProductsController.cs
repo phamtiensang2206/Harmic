@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Harmic.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Harmic.Utilities.CheckLogin]
     public class ProductsController : Controller
     {
         private readonly HarmicContext _context;
