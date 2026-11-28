@@ -27,6 +27,7 @@
 
     <!-- Style CSS -->
     <link rel="stylesheet" href="~/assets/css/style.css">
+    <link rel="stylesheet" href="~/assets/toastr/toastr.css" />
 
 </head>
 
@@ -449,7 +450,7 @@
                                         </ul>
                                     </li>
                                     <li>
-                                        <a href="contact.html">
+                                        <a href="/contact">
                                             <span class="mm-text">Contact</span>
                                         </a>
                                     </li>
@@ -676,6 +677,10 @@
 
     <!--Main JS (Common Activation Codes)-->
     <script src="~/assets/js/main.js"></script>
+
+    <script src="~/assets/toastr/toastr.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 
 </body>
 
