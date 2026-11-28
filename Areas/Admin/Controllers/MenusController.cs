@@ -22,6 +22,8 @@ namespace Harmic.Areas.Admin.Controllers
         // GET: Menus
         public async Task<IActionResult> Index()
         {
+            if (!Harmic.Utilities.Function.IsLogin())
+                return RedirectToAction("Index", "Login");
             return View(await _context.TbMenus.ToListAsync());
         }
 

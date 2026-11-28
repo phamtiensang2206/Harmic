@@ -8,6 +8,8 @@ namespace Harmic.Areas.Admin.Controllers
         [Route("/Admin/file-manager")]
         public IActionResult Index()
         {
+            if (!Harmic.Utilities.Function.IsLogin())
+                return RedirectToAction("Index", "Login");
             return View();
         }
     }

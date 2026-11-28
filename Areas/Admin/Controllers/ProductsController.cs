@@ -20,6 +20,8 @@ namespace Harmic.Areas.Admin.Controllers
         // GET: Products
         public async Task<IActionResult> Index()
         {
+            if (!Harmic.Utilities.Function.IsLogin())
+                return RedirectToAction("Index", "Login");
             var harmicContext = _context.TbProducts.Include(p => p.CategoryProduct);
             return View(await harmicContext.ToListAsync());
         }
