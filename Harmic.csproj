@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="wwwroot\admin\lib\lib\**" />
+	  <Content Remove="wwwroot\admin\lib\lib\**" />
+	  <EmbeddedResource Remove="wwwroot\admin\lib\lib\**" />
+	  <None Remove="wwwroot\admin\lib\lib\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="elFinder.NetCore" Version="1.6.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.12" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.12">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
+		<PackageReference Include="SlugGenerator" Version="2.0.2" />
+		<PackageReference Include="X.PagedList.Mvc.Core" Version="10.6.0" />
+		<!-- Promoted transitive dependencies to fix known vulnerabilities -->
+		<PackageReference Include="SixLabors.ImageSharp" Version="4.1.2" />
+		<PackageReference Include="NuGet.Protocol" Version="6.12.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Areas\Admin\Data\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="Areas\Admin\Views\Menus\Create.cshtml" />
+	</ItemGroup>
+
+</Project>
