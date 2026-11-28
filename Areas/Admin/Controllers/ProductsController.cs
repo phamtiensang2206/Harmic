@@ -60,11 +60,12 @@ namespace Harmic.Areas.Admin.Controllers
             if (ModelState.IsValid)
             {
                 tbProduct.Alias = Harmic.Utilities.Function.TitleSlugGenerationAlias(tbProduct.Title);
+                tbProduct.CreatedDate = DateTime.Now;
                 _context.Add(tbProduct);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryProductId"] = new SelectList(_context.TbProductCategories, "CategoryProductId", "CategoryProductId", tbProduct.CategoryProductId);
+            ViewData["CategoryProductId"] = new SelectList(_context.TbProductCategories, "CategoryProductId", "Title", tbProduct.CategoryProductId);
             return View(tbProduct);
         }
 
@@ -99,7 +100,26 @@ namespace Harmic.Areas.Admin.Controllers
             {
                 try
                 {
-                    _context.Update(tbProduct);
+                    // Chỉ cập nhật các cột có trên form Edit, giữ nguyên các cột khác
+                    // (IsBestSeller, Quantity, UnitInStock, Star, CreatedDate, CreatedBy...)
+                    var product = await _context.TbProducts.FindAsync(id);
+                    if (product == null)
+                    {
+                        return NotFound();
+                    }
+                    product.Title = tbProduct.Title;
+                    product.Alias = string.IsNullOrWhiteSpace(tbProduct.Alias)
+                        ? Harmic.Utilities.Function.TitleSlugGenerationAlias(tbProduct.Title)
+                        : tbProduct.Alias;
+                    product.CategoryProductId = tbProduct.CategoryProductId;
+                    product.Image = tbProduct.Image;
+                    product.Description = tbProduct.Description;
+                    product.Detail = tbProduct.Detail;
+                    product.Price = tbProduct.Price;
+                    product.PriceSale = tbProduct.PriceSale;
+                    product.IsActive = tbProduct.IsActive;
+                    product.IsNew = tbProduct.IsNew;
+                    product.ModifiedDate = DateTime.Now;
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)

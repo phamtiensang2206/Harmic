@@ -317,7 +317,7 @@
                                 <div class="swiper-slide">
                                     <div class="product-item">
                                         <div class="product-img img-zoom-effect">
-                                            <a href="single-product.html">
+                                            <a href="/product/@item.Alias-@(item.ProductId).html">
                                                 <img class="img-full" src="@item.Image" alt="Product Images">
                                             </a>
                                             <div class="product-add-action">
@@ -341,21 +341,21 @@
                                             </div>
                                         </div>
                                         <div class="product-content texx">
-                                            <a class="product-name" href="single-product.html">@item.Title</a>
+                                            <a class="product-name" href="/product/@item.Alias-@(item.ProductId).html">@item.Title</a>
                                             <div class="price-box pb-1">
-                                                @if (@Model.PriceSale == 0)
+                                                @if ((item.PriceSale ?? 0) == 0)
                                                 {
-                                                    <span class="new-price text-danger">$@Model.Price</span>
+                                                    <span class="new-price text-danger">$@item.Price</span>
                                                 }
                                                 else
                                                 {
-                                                    <span class="new-price text-danger">$@Model.PriceSale</span>
-                                                    <span class="old-price text-primary">$@Model.Price</span>
+                                                    <span class="new-price text-danger">$@item.PriceSale</span>
+                                                    <span class="old-price text-primary">$@item.Price</span>
                                                 }
                                             </div>
                                             <div class="rating-box">
                                                 <ul>
-                                                    @for (int i = 0; i < @Model.Star; i++)
+                                                    @for (int i = 0; i < (item.Star ?? 0); i++)
                                                     {
                                                         <li><i class="pe-7s-star"></i></li>
                                                     }

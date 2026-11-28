@@ -13,9 +13,13 @@ namespace Harmic.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var blogs = await _context.TbBlogs
+                .Where(m => m.IsActive)
+                .OrderByDescending(m => m.BlogId)
+                .ToListAsync();
+            return View(blogs);
         }
 
         [Route("/blog/{alias}-{id}.html")]

@@ -10,3 +10,6 @@ obj/
 [Rr]elease/
 *.log
 .claude/
+
+## elFinder thumbnail cache
+wwwroot/files/.tmb/

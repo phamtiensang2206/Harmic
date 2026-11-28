@@ -13,9 +13,15 @@ namespace Harmic.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        [Route("/shop")]
+        [Route("/product")]
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var products = await _context.TbProducts
+                .Where(m => m.IsActive)
+                .OrderByDescending(m => m.ProductId)
+                .ToListAsync();
+            return View(products);
         }
 
         [Route("/product/{alias}-{id}.html")]
@@ -36,8 +42,8 @@ namespace Harmic.Controllers
             ViewBag.productReview = _context.TbProductReviews.
                 Where(i => i.ProductId == id && i.IsActive).ToList();
             ViewBag.productRelated = _context.TbProducts.
-                Where(i => i.ProductId != id && i.CategoryProductId == product.CategoryProductId).Take(5).
-                OrderByDescending(i => i.ProductId).ToList();
+                Where(i => i.ProductId != id && i.CategoryProductId == product.CategoryProductId && i.IsActive).
+                OrderByDescending(i => i.ProductId).Take(5).ToList();
             return View(product);
         }
     }
